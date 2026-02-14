@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Calculus for Alara</title>
+    <style>
+        :root {
+            --chocolate: #d81b60;
+            --pink: #ff80ab;
+            --dark-choco: #2d1b18;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fce4ec, #ff80ab);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--chocolate);
+            overflow-x: hidden;
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: rgba(232, 185, 185, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 5px solid var(--chocolate);
+            position: relative;
+            z-index: 20;
+        }
+
+        h1 { font-style: italic; color: var(--chocolate); }
+
+        .image-section {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: rgb(242, 237, 237);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 60%;
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        #graph-container {
+            background: #fff; /* Mengubah background menjadi putih agar koordinat terlihat jelas */
+            margin: 20px 0;
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid var(--chocolate);
+        }
+        
+        .equation {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: #d81b60;
+            font-size: 1.2rem;
+        }
+
+        /* PEMBARUAN TATA LETAK PESAN & FOTO */
+        .message-wrapper {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .message-box {
+            flex: 1; 
+            font-size: 1.1rem;
+            line-height: 1.6;
+            padding: 20px;
+            background: var(--chocolate);
+            color: white;
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        .small-photo {
+            width: 80px; 
+            height: auto;
+            border-radius: 5px; /* Bukan bulat sesuai permintaan */
+            object-fit: cover;
+            /* Tanpa background merah dan tanpa bingkai */
+        }
+
+        canvas { 
+            max-width: 100%; 
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-elements" id="bg-animation"></div>
+
+<div class="container">
+    <h1>Calculus of My Heart on Valentine's Day ❤️</h1>
+    <p class="equation">9x - 7i > 3(3x - 7u) <br> → i < 3u (I Love You)</p>
+    
+    <div class="image-section">
+        <div class="card">
+            <p><strong>To: Alara Deluna</strong></p>
+            <img src="WhatsApp Image 2025-12-29 at 22.23.47.jpeg" alt="Alara Deluna">
+        </div>
+    </div>
+
+    <div id="graph-container">
+        <h3>Parametric Heart Rate (Cartesian System)</h3>
+        <canvas id="heartCanvas" width="400" height="400"></canvas>
+        <p><i>"Cinta kita bukan variabel acak, tapi konstanta absolut."</i></p>
+    </div>
+
+    <div class="message-wrapper">
+        <div class="message-box">
+            "I'm sorry. I can't send you flowers or chocolates on Valentine's Day, but I will give you my love every day. <br><b>- nabil abrar</b>"
+        </div>
+        <img src="pas_foto-removebg-preview.png" class="small-photo" alt="n'abrar">
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('heartCanvas');
+    const ctx = canvas.getContext('2d');
+    let t = 0;
+
+    function drawHeart() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // --- MENGGAMBAR KOORDINAT KARTESIUS ---
+        ctx.save();
+        ctx.translate(canvas.width/2, canvas.height/2);
+        ctx.beginPath();
+        ctx.strokeStyle = '#cccccc'; // Warna sumbu abu-abu tipis
+        ctx.lineWidth = 1;
+        
+        // Sumbu X
+        ctx.moveTo(-canvas.width/2, 0);
+        ctx.lineTo(canvas.width/2, 0);
+        
+        // Sumbu Y
+        ctx.moveTo(0, -canvas.height/2);
+        ctx.lineTo(0, canvas.height/2);
+        ctx.stroke();
+
+        // Label Sumbu
+        ctx.fillStyle = '#999';
+        ctx.font = '12px Arial';
+        ctx.fillText('X', canvas.width/2 - 15, -5);
+        ctx.fillText('Y', 5, -canvas.height/2 + 15);
+        ctx.restore();
+
+        // --- MENGGAMBAR GRAFIK HATI ---
+        ctx.save();
+        ctx.translate(canvas.width/2, canvas.height/2);
+        ctx.scale(1, -1); // Membalik sumbu Y agar sesuai standar matematika
+        
+        ctx.beginPath();
+        ctx.strokeStyle = '#d81b60';
+        ctx.lineWidth = 3;
+
+        for (let i = 0; i <= t; i += 0.01) {
+            // Persamaan Parametrik Hati:
+            // x = 16 sin^3(t)
+            // y = 13 cos(t) - 5 cos(2t) - 2 cos(3t) - cos(4t)
+            const x = 16 * Math.pow(Math.sin(i), 3);
+            const y = 13 * Math.cos(i) - 5 * Math.cos(2*i) - 2 * Math.cos(3*i) - Math.cos(4*i);
+            
+            ctx.lineTo(x * 10, y * 10);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        t += 0.05;
+        if (t > 2 * Math.PI) t = 0;
+        requestAnimationFrame(drawHeart);
+    }
+
+    // Efek Animasi Valentine (Cokelat & Hati)
+    function createElements() {
+        const bg = document.getElementById('bg-animation');
+        const items = ['🍫', '💖', '💝', '🍫', '✨'];
+        
+        setInterval(() => {
+            const el = document.createElement('div');
+            el.innerHTML = items[Math.floor(Math.random() * items.length)];
+            el.style.position = 'absolute';
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.top = '-50px';
+            el.style.fontSize = Math.random() * 20 + 20 + 'px';
+            el.style.transition = 'transform 5s linear, opacity 5s';
+            el.style.opacity = '1';
+            el.style.zIndex = '5';
+            
+            bg.appendChild(el);
+
+            setTimeout(() => {
+                el.style.transform = `translateY(110vh) rotate(${Math.random() * 360}deg)`;
+                el.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => el.remove(), 6000);
+        }, 300);
+    }
+
+    drawHeart();
+    createElements();
+</script>
+
+</body>
+</html>
